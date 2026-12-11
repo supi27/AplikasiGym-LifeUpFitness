@@ -48,7 +48,9 @@ class KartuIdentitasController extends Controller
             }
         }
 
-        $pdf = Pdf::loadView('pdf.kartu-identitas', compact('user', 'tentangKami', 'fotoBase64'))
+        $loyalty = $user instanceof Member ? $user->loyaltyProgress() : null;
+
+        $pdf = Pdf::loadView('pdf.kartu-identitas', compact('user', 'tentangKami', 'fotoBase64', 'loyalty'))
             ->setPaper([0, 0, 225, 360], 'landscape');
 
         return $pdf->stream("Kartu-Identitas-{$user->username}.pdf");

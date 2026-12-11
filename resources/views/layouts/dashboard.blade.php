@@ -337,7 +337,7 @@
                  class="mt-3 p-2.5 rounded-xl bg-[#111111] text-[#FFC400] border-2 border-[#111111] text-xs">
                 <p class="font-bold flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-[#FF7A00] animate-pulse"></span>
-                    Auto-Logout Aktif (5 menit tanpa aktivitas)
+                    Auto-Logout Aktif (10 menit tanpa aktivitas)
                 </p>
             </div>
         @endif
@@ -406,7 +406,7 @@
                     <span class="w-2 h-2 rounded-full bg-[#FF7A00] animate-pulse"></span>
                     Auto-Logout Aktif
                 </p>
-                <p class="text-white/80 mt-1">Keluar otomatis jika 5 menit tanpa aktivitas.</p>
+                <p class="text-white/80 mt-1">Keluar otomatis jika 10 menit tanpa aktivitas.</p>
             </div>
         @endif
     </aside>
@@ -717,7 +717,9 @@
 
     <script>
         window.applyLiveTable = function (rootEl, q, sort, dir, dateFrom = '', dateTo = '') {
-            const query = (q || '').trim().toLowerCase();
+            const rawQuery = (q || '').trim().toLowerCase();
+            const qrMatch = rawQuery.match(/^lifeup:([a-z0-9_-]+):[a-z]+$/i);
+            const query = qrMatch ? qrMatch[1] : rawQuery;
             const counts = {};
             if (!rootEl) return counts;
             rootEl.querySelectorAll('tbody[data-live-tbody]').forEach((tbody) => {

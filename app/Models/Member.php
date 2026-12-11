@@ -99,4 +99,49 @@ class Member extends Authenticatable
     {
         return $this->sisa_hari > 0 && $this->status === 'aktif';
     }
+
+    /**
+     * Hitung progres kartu loyalitas 12x perpanjangan (1 tahun).
+     * Kelipatan 12 tampil 12/12 penuh siap klaim; perpanjangan ke-13 otomatis reset ke 1/12 siklus baru.
+     *
+     * @return array{total: int, siklus: int, terisi: int, penuh: bool, stamps: array<int, string>}
+     */
+    public function loyaltyProgress(): array
+    {
+        $riwayat = $this->transaksi()
+            ->whereIn('jenis', ['registrasi', 'perpanjangan'])
+            ->where('status', 'berhasil')
+            ->orderBy('dibayar_pada')
+            ->orderBy('id')
+            ->get(['dibayar_pada', 'created_at']);
+
+        $total = $riwayat->count();
+        if ($total === 0) {
+            return [
+                'total' => 0,
+                'siklus' => 1,
+                'terisi' => 0,
+                'penuh' => false,
+                'stamps' => [],
+            ];
+        }
+
+        $sisa = $total % 12;
+        $terisi = $sisa === 0 ? 12 : $sisa;
+        $siklus = (int) ceil($total / 12);
+
+        $stamps = $riwayat->slice($total - $terisi)->values()->map(function ($trx) {
+            $tgl = $trx->dibayar_pada ?? $trx->created_at;
+
+            return $tgl ? $tgl->timezone('Asia/Makassar')->format('d/m/y') : 'OK';
+        })->all();
+
+        return [
+            'total' => $total,
+            'siklus' => $siklus,
+            'terisi' => $terisi,
+            'penuh' => $terisi === 12,
+            'stamps' => $stamps,
+        ];
+    }
 }

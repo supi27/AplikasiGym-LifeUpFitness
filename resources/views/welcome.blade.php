@@ -285,8 +285,23 @@
                             </div>
                         </div>
 
-                        {{-- TAB 2: INFORMASI PAKET KEANGGOTAAN (TANPA TOMBOL) --}}
+                        {{-- TAB 2: INFORMASI PAKET KEANGGOTAAN & TIKET HARIAN (PER DATANG) --}}
                         <div x-show="tab === 'paket'" x-cloak class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1" data-lenis-prevent>
+                            {{-- Info Biaya Per Datang (Harian / Insidental) --}}
+                            <div class="sketch-card p-3.5 bg-[#FFF4CC] flex items-center justify-between gap-4">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <h3 class="font-display font-bold text-base text-[#111111]">Tiket Harian (Per Datang)</h3>
+                                        <span class="px-2 py-0.5 rounded-full bg-[#111111] text-[#FFC400] text-[10px] font-extrabold">1× Kunjungan</span>
+                                    </div>
+                                    <p class="text-xs text-gray-800 mt-1 leading-snug">Latihan harian bebas akses alat beban &amp; kardio tanpa daftar member — bayar langsung di kasir.</p>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <span class="font-display font-bold text-lg text-[#111111] block whitespace-nowrap">Rp 25.000</span>
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#C25400] block mt-0.5">Per Datang</span>
+                                </div>
+                            </div>
+
                             @foreach ($pakets as $paket)
                                 <div class="sketch-card sketch-card-hover p-3.5 flex items-center justify-between gap-4">
                                     <div class="min-w-0">

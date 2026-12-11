@@ -125,8 +125,9 @@ class RegistrasiController extends Controller
 
         $member = Member::with('paket')->findOrFail($pending->created_member_id);
         $tentangKami = TentangKami::first();
+        $loyalty = $member->loyaltyProgress();
 
-        $pdf = Pdf::loadView('pdf.kartu-member', compact('member', 'tentangKami'))
+        $pdf = Pdf::loadView('pdf.kartu-member', compact('member', 'tentangKami', 'loyalty'))
             ->setPaper([0, 0, 225, 360], 'landscape');
 
         return $pdf->stream("Kartu-Member-{$member->username}.pdf");

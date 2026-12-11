@@ -1116,4 +1116,57 @@ class LifeupFitnessTest extends TestCase
         $this->assertFalse($resTrx['ok']);
         $this->assertSame('gagal', $trx->fresh()->status);
     }
+
+    public function test_kartu_loyalitas_member_12_kali_perpanjangan_otomatis_reset(): void
+    {
+        $member = Member::where('username', 'MR001')->firstOrFail();
+        $paket = Paket::firstOrFail();
+
+        \App\Models\Transaksi::where('member_id', $member->id)
+            ->whereIn('jenis', ['registrasi', 'perpanjangan'])
+            ->delete();
+
+        // Buat 12 transaksi perpanjangan berhasil -> penuh 12/12 siklus #1
+        for ($i = 1; $i <= 12; $i++) {
+            \App\Models\Transaksi::create([
+                'kode_transaksi' => 'TRX-LOY-'.str_pad((string) $i, 3, '0', STR_PAD_LEFT),
+                'member_id' => $member->id,
+                'jenis' => 'perpanjangan',
+                'paket_id' => $paket->id,
+                'nominal' => $paket->harga,
+                'metode' => 'QRIS',
+                'status' => 'berhasil',
+                'order_id' => 'LOY-ORDER-'.$i,
+                'dibayar_pada' => now()->subDays(13 - $i),
+            ]);
+        }
+
+        $penuh = $member->fresh()->loyaltyProgress();
+        $this->assertSame(12, $penuh['terisi']);
+        $this->assertSame(1, $penuh['siklus']);
+        $this->assertTrue($penuh['penuh']);
+
+        // Perpanjangan ke-13 -> otomatis reset ke 1/12 siklus #2
+        \App\Models\Transaksi::create([
+            'kode_transaksi' => 'TRX-LOY-013',
+            'member_id' => $member->id,
+            'jenis' => 'perpanjangan',
+            'paket_id' => $paket->id,
+            'nominal' => $paket->harga,
+            'metode' => 'QRIS',
+            'status' => 'berhasil',
+            'order_id' => 'LOY-ORDER-13',
+            'dibayar_pada' => now(),
+        ]);
+
+        $reset = $member->fresh()->loyaltyProgress();
+        $this->assertSame(1, $reset['terisi']);
+        $this->assertSame(2, $reset['siklus']);
+        $this->assertFalse($reset['penuh']);
+
+        // Pastikan PDF kartu identitas 2 sisi berhasil dirender
+        $this->asRole($member)->get('/kartu-identitas/saya')
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+    }
 }

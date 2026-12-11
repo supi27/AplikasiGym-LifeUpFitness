@@ -117,7 +117,21 @@
                                     {{ $m->no_hp }} ↗
                                 </a>
                             </td>
-                            <td class="py-2.5 px-3">{{ $m->paket?->nama_paket ?? '-' }}</td>
+                            @php $loy = $m->loyaltyProgress(); @endphp
+                            <td class="py-2.5 px-3">
+                                <span class="block font-semibold">{{ $m->paket?->nama_paket ?? '-' }}</span>
+                                <span class="inline-flex items-center mt-0.5 px-1.5 py-0.5 rounded-md border border-[#111111] text-[10px] font-extrabold {{ $loy['terisi'] >= 12 ? 'bg-[#111111] text-[#FFC400]' : (in_array($loy['terisi'], [3, 6], true) ? 'bg-[#FFC400] text-[#111111]' : 'bg-[#FFFBF0] text-gray-700') }}">
+                                    @if ($loy['terisi'] >= 12)
+                                        🏆 {{ $loy['terisi'] }}/12 • Merch
+                                    @elseif ($loy['terisi'] >= 6)
+                                        ★ {{ $loy['terisi'] }}/12 • Kelas
+                                    @elseif ($loy['terisi'] >= 3)
+                                        ★ {{ $loy['terisi'] }}/12 • Air
+                                    @else
+                                        Loyalitas {{ $loy['terisi'] }}/12
+                                    @endif
+                                </span>
+                            </td>
                             <td class="py-2.5 px-3 font-bold {{ $isWarning ? 'text-[#C25400]' : '' }}">
                                 {{ $m->sisa_hari }} hari <span class="text-xs font-normal text-gray-600">({{ $m->tanggal_berakhir->format('d/m/Y') }})</span>
                             </td>
@@ -208,7 +222,21 @@
                                     {{ $m->no_hp }} ↗
                                 </a>
                             </td>
-                            <td class="py-2.5 px-3">{{ $m->paket?->nama_paket ?? '-' }}</td>
+                            @php $loy = $m->loyaltyProgress(); @endphp
+                            <td class="py-2.5 px-3">
+                                <span class="block font-semibold">{{ $m->paket?->nama_paket ?? '-' }}</span>
+                                <span class="inline-flex items-center mt-0.5 px-1.5 py-0.5 rounded-md border border-[#111111] text-[10px] font-extrabold {{ $loy['terisi'] >= 12 ? 'bg-[#111111] text-[#FFC400]' : (in_array($loy['terisi'], [3, 6], true) ? 'bg-[#FFC400] text-[#111111]' : 'bg-[#FFFBF0] text-gray-700') }}">
+                                    @if ($loy['terisi'] >= 12)
+                                        🏆 {{ $loy['terisi'] }}/12 • Merch
+                                    @elseif ($loy['terisi'] >= 6)
+                                        ★ {{ $loy['terisi'] }}/12 • Kelas
+                                    @elseif ($loy['terisi'] >= 3)
+                                        ★ {{ $loy['terisi'] }}/12 • Air
+                                    @else
+                                        Loyalitas {{ $loy['terisi'] }}/12
+                                    @endif
+                                </span>
+                            </td>
                             <td class="py-2.5 px-3 font-bold text-[#C25400]">
                                 {{ $m->sisa_hari }} hari <span class="text-xs font-normal text-gray-700">({{ $m->tanggal_berakhir->format('d/m/Y') }})</span>
                             </td>
@@ -282,7 +310,21 @@
                                     {{ $m->no_hp }} ↗
                                 </a>
                             </td>
-                            <td class="py-2.5 px-3">{{ $m->paket?->nama_paket ?? '-' }}</td>
+                            @php $loy = $m->loyaltyProgress(); @endphp
+                            <td class="py-2.5 px-3">
+                                <span class="block font-semibold">{{ $m->paket?->nama_paket ?? '-' }}</span>
+                                <span class="inline-flex items-center mt-0.5 px-1.5 py-0.5 rounded-md border border-[#111111] text-[10px] font-extrabold {{ $loy['terisi'] >= 12 ? 'bg-[#111111] text-[#FFC400]' : (in_array($loy['terisi'], [3, 6], true) ? 'bg-[#FFC400] text-[#111111]' : 'bg-[#FFFBF0] text-gray-700') }}">
+                                    @if ($loy['terisi'] >= 12)
+                                        🏆 {{ $loy['terisi'] }}/12 • Merch
+                                    @elseif ($loy['terisi'] >= 6)
+                                        ★ {{ $loy['terisi'] }}/12 • Kelas
+                                    @elseif ($loy['terisi'] >= 3)
+                                        ★ {{ $loy['terisi'] }}/12 • Air
+                                    @else
+                                        Loyalitas {{ $loy['terisi'] }}/12
+                                    @endif
+                                </span>
+                            </td>
                             <td class="py-2.5 px-3 font-bold text-red-700">{{ $m->tanggal_berakhir->format('d/m/Y') }}</td>
                             <td class="py-2.5 px-3">
                                 <span class="sketch-badge bg-red-600 text-white border-[#111111]">Expired</span>
