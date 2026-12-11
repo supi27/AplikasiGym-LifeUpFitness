@@ -24,11 +24,14 @@
     {{-- Pencarian Otomatis, Filter Tanggal & Pengurutan (Tanpa Tombol Terapkan) --}}
     <div class="sketch-card p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-end">
         <div class="lg:col-span-4">
-            <label class="block text-[11px] font-extrabold uppercase text-gray-700 mb-1">Cari Transaksi (Kode / Paket / Jenis)</label>
-            <div class="relative">
-                <input type="text" x-model="q" @input="applyFilter()" placeholder="Ketik Kode TRX, nama paket, atau jenis..." class="sketch-input py-2 pr-8 text-xs">
-                <button type="button" x-show="q !== ''" x-cloak @click="q = ''; applyFilter()" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-[#111111] font-extrabold text-sm cursor-pointer" title="Bersihkan">&times;</button>
-            </div>
+            <label class="block text-[11px] font-extrabold uppercase text-gray-700 mb-1">Jenis Transaksi</label>
+            <select x-model="q" @change="applyFilter()" class="sketch-input py-2 text-xs">
+                <option value="">Semua Jenis Transaksi</option>
+                <option value="registrasi">Registrasi Member</option>
+                <option value="perpanjangan">Perpanjangan Paket</option>
+                <option value="sesi_trainer">Sesi Trainer</option>
+                <option value="kelas">Kelas Berbayar</option>
+            </select>
         </div>
         <div class="lg:col-span-2">
             <label class="block text-[11px] font-extrabold uppercase text-gray-700 mb-1">Dari Tanggal</label>

@@ -102,6 +102,7 @@
                         <th class="py-2.5 px-3 font-extrabold">Jenis</th>
                         <th class="py-2.5 px-3 font-extrabold">Keterangan</th>
                         <th class="py-2.5 px-3 font-extrabold text-right">Nominal</th>
+                        <th class="py-2.5 px-3 font-extrabold text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-200">
@@ -118,9 +119,18 @@
                                 @else - @endif
                             </td>
                             <td class="py-2.5 px-3 text-right font-bold">Rp {{ number_format((float) $trx->nominal, 0, ',', '.') }}</td>
+                            <td class="py-2.5 px-3 text-right whitespace-nowrap">
+                                <form method="POST"
+                                      action="{{ route('admin.laporan.destroy', $trx) }}"
+                                      class="inline"
+                                      data-confirm="Hapus transaksi {{ $trx->kode_transaksi }} (Rp {{ number_format((float) $trx->nominal, 0, ',', '.') }})? Data akan dihapus dari laporan & riwayat member.">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" class="sketch-btn sketch-btn-white px-2.5 py-1 text-xs text-[#C25400]">Hapus</button>
+                                </form>
+                            </td>
                         </tr>
                     @empty
-                        <tr><td colspan="6" class="py-8 text-center text-gray-500">Tidak ada transaksi berhasil pada periode ini.</td></tr>
+                        <tr><td colspan="7" class="py-8 text-center text-gray-500">Tidak ada transaksi berhasil pada periode ini.</td></tr>
                     @endforelse
                 </tbody>
             </table>

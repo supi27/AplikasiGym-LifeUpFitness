@@ -118,6 +118,7 @@ Route::middleware(['auth:admin,trainer,member', 'role:admin'])
 
         Route::get('/laporan', [Admin\LaporanTransaksiController::class, 'index'])->name('laporan.index');
         Route::get('/laporan/cetak', [Admin\LaporanTransaksiController::class, 'cetakPdf'])->name('laporan.cetak');
+        Route::delete('/laporan/{transaksi}', [Admin\LaporanTransaksiController::class, 'destroy'])->name('laporan.destroy');
 
         Route::get('/kelola-admin', [Admin\KelolaAdminController::class, 'index'])->name('kelola-admin.index');
         Route::post('/kelola-admin', [Admin\KelolaAdminController::class, 'store'])->name('kelola-admin.store');

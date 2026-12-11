@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\PesertaKelas;
 use App\Models\TentangKami;
 use App\Models\Transaksi;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
@@ -80,6 +82,18 @@ class LaporanTransaksiController extends Controller
         ))->setPaper('a4', 'landscape');
 
         return $pdf->stream("Laporan-Transaksi-Lifeup-{$periode}-{$tahun}.pdf");
+    }
+
+    public function destroy(Transaksi $transaksi): RedirectResponse
+    {
+        $kode = $transaksi->kode_transaksi;
+
+        // Jika transaksi kelas berbayar dihapus, hapus juga pendaftaran peserta terkait transaksi tersebut
+        PesertaKelas::where('transaksi_id', $transaksi->id)->delete();
+
+        $transaksi->delete();
+
+        return back()->with('success', "Transaksi {$kode} berhasil dihapus dari laporan.");
     }
 
     private function filteredQuery(
