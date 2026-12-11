@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class PasswordResetOtp extends Model
+{
+    protected $table = 'password_reset_otps';
+
+    protected $fillable = [
+        'role',
+        'account_id',
+        'username',
+        'email',
+        'no_hp',
+        'otp_hash',
+        'attempts',
+        'expires_at',
+        'used_at',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'expires_at' => 'datetime',
+            'used_at' => 'datetime',
+        ];
+    }
+}

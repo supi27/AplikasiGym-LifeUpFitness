@@ -1,0 +1,26 @@
+{
+    "name": "Lifeup Fitness — Manajemen Gym",
+    "short_name": "Lifeup Fitness",
+    "description": "Sistem Informasi Manajemen Gym Lifeup Fitness × Steel Fitness",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#FFFBF0",
+    "theme_color": "#111111",
+    "lang": "id",
+    "icons": [
+        {
+            "src": "/images/logo-lifeup-fitness-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/images/logo-lifeup-fitness-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}

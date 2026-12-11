@@ -1,0 +1,470 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Space Grotesk', 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
+}
+
+@layer base {
+    html {
+        background-color: #FFFBF0;
+        color: #111111;
+        font-family: var(--font-sans);
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    body {
+        min-height: 100vh;
+        overflow-x: clip;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+        display: none;
+    }
+
+    h1, h2, h3, h4, .font-display {
+        font-family: var(--font-display);
+    }
+}
+
+.sketch-bg {
+    background-color: #FFFBF0;
+    background-image: radial-gradient(#11111118 1.25px, transparent 1.25px);
+    background-size: 22px 22px;
+}
+
+.sketch-hatch {
+    background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 10px,
+        rgba(17, 17, 17, 0.05) 10px,
+        rgba(17, 17, 17, 0.05) 12px
+    );
+}
+
+.sketch-card {
+    background-color: #FFFFFF;
+    border: 2.5px solid #111111;
+    border-radius: 16px;
+    box-shadow: 5px 5px 0px #111111;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.sketch-card-hover:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0px #111111;
+}
+
+.sketch-card-yellow {
+    background-color: #FFC400;
+    border: 2.5px solid #111111;
+    border-radius: 16px;
+    box-shadow: 5px 5px 0px #111111;
+}
+
+.sketch-card-orange {
+    background-color: #FFFFFF;
+    border: 2.5px solid #111111;
+    border-radius: 16px;
+    box-shadow: 5px 5px 0px #FF7A00;
+}
+
+.sketch-modal {
+    background-color: #FFFFFF;
+    border: 3px solid #111111;
+    border-radius: 20px;
+    box-shadow: 8px 8px 0px #FF7A00;
+}
+
+.sketch-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    border: 2.5px solid #111111;
+    border-radius: 12px;
+    box-shadow: 3px 3px 0px #111111;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+    cursor: pointer;
+}
+
+.sketch-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px #111111;
+}
+
+.sketch-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px #111111;
+}
+
+.sketch-btn-yellow {
+    background-color: #FFC400;
+    color: #111111;
+}
+
+.sketch-btn-yellow:hover {
+    background-color: #FFD02E;
+}
+
+.sketch-btn-orange {
+    background-color: #FF7A00;
+    color: #111111;
+}
+
+.sketch-btn-orange:hover {
+    background-color: #FF8C1A;
+}
+
+.sketch-btn-dark {
+    background-color: #111111;
+    color: #FFC400;
+}
+
+.sketch-btn-dark:hover {
+    background-color: #242424;
+}
+
+.sketch-btn-white {
+    background-color: #FFFFFF;
+    color: #111111;
+}
+
+.sketch-btn-white:hover {
+    background-color: #FFF4CC;
+}
+
+.sketch-input {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 0.65rem 0.9rem;
+    background-color: #FFFFFF;
+    color: #111111;
+    border: 2px solid #111111;
+    border-radius: 10px;
+    font-weight: 500;
+    outline: none;
+    transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+/* Cegah input date/time melebar keluar card pada iOS Safari & Chrome Mobile */
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Cegah iOS Safari auto-zoom saat mengetik (iOS hanya auto-zoom jika font-size < 16px) */
+@media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea,
+    .sketch-input {
+        font-size: 16px !important;
+    }
+
+    /* Ubah seluruh tabel daftar menjadi kartu vertikal rapi di HP (tanpa scroll samping) */
+    .overflow-x-auto:has(.mobile-card-table) {
+        overflow-x: visible !important;
+    }
+
+    table.mobile-card-table,
+    table.mobile-card-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    table.mobile-card-table thead {
+        display: none;
+    }
+
+    table.mobile-card-table tbody tr {
+        display: block;
+        width: 100%;
+        border: 2px solid #111111;
+        border-radius: 14px;
+        background-color: #FFFFFF;
+        box-shadow: 3px 3px 0px #111111;
+        padding: 0.65rem 0.85rem;
+        margin-bottom: 0.75rem;
+    }
+
+    table.mobile-card-table tbody tr:last-child {
+        margin-bottom: 0;
+    }
+
+    table.mobile-card-table tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.4rem 0 !important;
+        border-bottom: 1px dashed #E5E7EB;
+        text-align: right;
+        white-space: normal !important;
+        word-break: break-word;
+    }
+
+    table.mobile-card-table tbody td:last-child {
+        border-bottom: none;
+        padding-top: 0.55rem !important;
+        padding-bottom: 0.15rem !important;
+    }
+
+    table.mobile-card-table tbody td::before {
+        content: attr(data-label);
+        font-size: 0.68rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: #6B7280;
+        text-align: left;
+        flex-shrink: 0;
+        max-width: 42%;
+    }
+
+    table.mobile-card-table tbody td.mobile-empty-cell {
+        display: block;
+        text-align: center;
+        border-bottom: none;
+        padding: 1.25rem 0.5rem !important;
+    }
+
+    table.mobile-card-table tbody td.mobile-empty-cell::before {
+        display: none;
+    }
+}
+
+.sketch-input:focus {
+    box-shadow: 3px 3px 0px #FFC400;
+    background-color: #FFFDF5;
+}
+
+.sketch-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 2px solid #111111;
+    border-radius: 9999px;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* Native GPU Cross-Document View Transitions (Chrome, Edge, Safari) */
+@view-transition {
+    navigation: auto;
+}
+
+.vt-topbar  { view-transition-name: app-topbar; }
+.vt-sidebar { view-transition-name: app-sidebar; }
+.vt-footer  { view-transition-name: app-footer; }
+.vt-stage   { view-transition-name: app-stage; }
+
+/* Lock static chrome (navbar, sidebar, footer) & prevent vertical rubber-stretching on app-stage */
+::view-transition-group(root),
+::view-transition-group(app-topbar),
+::view-transition-group(app-sidebar),
+::view-transition-group(app-footer),
+::view-transition-group(app-stage) {
+    animation: none;
+}
+
+/* Silky GPU-accelerated glide for active sidebar pill */
+::view-transition-group(sidebar-active-pill) {
+    animation-duration: 0.28s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 2;
+}
+
+::view-transition-old(sidebar-active-pill),
+::view-transition-new(sidebar-active-pill) {
+    height: 100%;
+    width: 100%;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(app-topbar),
+::view-transition-new(app-topbar),
+::view-transition-old(app-footer),
+::view-transition-new(app-footer) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(app-sidebar) {
+    animation: vtSidebarOut 0.18s ease-out both;
+    mix-blend-mode: normal;
+}
+
+::view-transition-new(app-sidebar) {
+    animation: vtSidebarIn 0.22s ease-out both;
+    mix-blend-mode: normal;
+}
+
+@keyframes vtSidebarOut {
+    from { opacity: 1; }
+    to   { opacity: 0.88; }
+}
+
+@keyframes vtSidebarIn {
+    from { opacity: 0.88; }
+    to   { opacity: 1; }
+}
+
+/* Keep natural aspect/height (zero stretch/squash) & do a calm soft fade */
+::view-transition-old(app-stage),
+::view-transition-new(app-stage) {
+    height: auto;
+    width: 100%;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(app-stage) {
+    animation: vtSoftOut 0.14s ease-out both;
+}
+
+::view-transition-new(app-stage) {
+    animation: vtSoftArise 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+}
+
+@keyframes vtSoftOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes vtSoftArise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Fallback soft fade arise for browsers without cross-document View Transitions */
+@supports not (view-transition-name: app-stage) {
+    .vt-stage {
+        animation: vtSoftArise 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+}
+
+/* Non-blocking subtle top progress indicator */
+.page-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    z-index: 9999;
+    background: linear-gradient(90deg, #FF7A00 0%, #FFC400 100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.page-progress-bar.is-active {
+    opacity: 1;
+    width: 72%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(app-stage),
+    ::view-transition-new(app-stage),
+    .vt-stage {
+        animation: none !important;
+    }
+}
+
+/* Hide scrollbar visually while keeping wheel/touch scrolling active */
+.no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* =========================================================
+   DESKTOP SIDEBAR COLLAPSE & ACTIVE PILL (ZERO FLICKER ON LOAD)
+   ========================================================= */
+.sidebar-active-pill {
+    view-transition-name: sidebar-active-pill;
+}
+
+@media (min-width: 1024px) {
+    .vt-sidebar {
+        width: 16rem;
+    }
+    .vt-stage {
+        margin-left: 16rem;
+    }
+    .vt-sidebar .sidebar-link {
+        padding-left: 0.875rem;
+        padding-right: 0.875rem;
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+    .vt-sidebar .sidebar-link:hover {
+        transform: translateX(4px);
+    }
+    html.sidebar-collapsed .vt-sidebar {
+        width: 5rem;
+    }
+    html.sidebar-collapsed .vt-stage {
+        margin-left: 5rem;
+    }
+    html.sidebar-collapsed .vt-sidebar .sidebar-link {
+        justify-content: center;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+    html.sidebar-collapsed .vt-sidebar .sidebar-link:hover {
+        transform: none;
+    }
+    html.sidebar-collapsed .vt-sidebar .sidebar-label,
+    html.sidebar-collapsed .vt-sidebar .sidebar-badge-full {
+        display: none;
+    }
+    html:not(.sidebar-collapsed) .vt-sidebar .sidebar-badge-dot {
+        display: none;
+    }
+    html.sidebar-ready .vt-sidebar {
+        transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html.sidebar-ready .vt-stage {
+        transition: margin-left 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+}
